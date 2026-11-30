@@ -38,8 +38,8 @@ export const stores: Store[] = [
     slug: 'ballymena',
     town: 'Ballymena',
     status: 'opening-soon', // switch to 'open' after opening day
-    openingDate: 'Monday 30 November',
-    openingAt: '2026-11-30T07:00:00Z', // doors open 7am (UK time = UTC in winter)
+    openingDate: 'Wednesday 2 December',
+    openingAt: '2026-12-02T07:00:00Z', // doors open 7am (UK time = UTC in winter)
     address: { line1: '155 Church Street', town: 'Ballymena', postcode: 'BT43 6DG', country: 'GB' },
     landmark: 'In the old Bank of Ireland building, beside the bandstand.',
     geo: { lat: 54.8663938, lng: -6.2734897 },
