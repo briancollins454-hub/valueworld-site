@@ -4,23 +4,23 @@ import { shopUrl, shops } from '@/lib/site';
 
 const icons: Record<string, typeof Coffee> = {
   grocery: ShoppingBasket,
-  'non-grocery': SprayCan,
+  household: SprayCan,
   toys: ToyBrick,
   poundshop: PoundSterling,
   stationery: PencilRuler,
   convenience: Coffee,
-  'card-and-gift': Gift,
+  party: Gift,
 };
 
 // One colour per shop, used on the tiles and on each shop's own page.
 export const shopLooks: Record<string, string> = {
   grocery: 'bg-leaf text-white',
-  'non-grocery': 'bg-ink text-white',
+  household: 'bg-ink text-white',
   toys: 'bg-brand text-white',
   poundshop: 'bg-sun text-ink',
   stationery: 'bg-ink text-white',
   convenience: 'bg-brand text-white',
-  'card-and-gift': 'bg-leaf text-white',
+  party: 'bg-leaf text-white',
 };
 export const shopIcon = (slug: string) => icons[slug] ?? ShoppingBasket;
 
@@ -36,12 +36,18 @@ export default function Shops({ exclude }: { exclude?: string }) {
           <li key={s.slug} data-reveal style={{ ['--d' as string]: `${(i % 4) * 70}ms` }} className={big ? 'col-span-2' : ''}>
             <Link
               href={shopUrl(s)}
-              className={`lift group relative isolate flex h-full min-h-[190px] flex-col justify-end overflow-hidden rounded-[28px] p-4 sm:min-h-[240px] sm:p-7 ${shopLooks[s.slug]}`}
+              className={`lift group relative isolate flex h-full min-h-[190px] flex-col justify-end overflow-hidden rounded-[28px] p-4 sm:min-h-[240px] sm:p-7 ${s.photo ? 'bg-ink text-white' : shopLooks[s.slug]}`}
             >
+              {s.photo && (
+                <>
+                  <img src={s.photo} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
+                </>
+              )}
               <Icon
                 aria-hidden="true"
                 strokeWidth={1.4}
-                className="absolute -right-6 -top-6 -z-10 h-40 w-40 opacity-20 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:h-52 sm:w-52"
+                className={`absolute -right-6 -top-6 -z-10 ${s.photo ? 'hidden' : ''} h-40 w-40 opacity-20 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:h-52 sm:w-52`}
               />
               <span className="absolute left-5 top-5 font-display text-sm font-black opacity-70 sm:left-7 sm:top-7">
                 {String(shops.indexOf(s) + 1).padStart(2, '0')}

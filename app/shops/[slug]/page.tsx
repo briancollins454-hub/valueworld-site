@@ -35,10 +35,19 @@ export default async function ShopPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <section className={`relative isolate overflow-hidden ${shopLooks[s.slug]}`}>
-        <div className="dots absolute inset-0 -z-10 opacity-40" />
-        <Icon aria-hidden="true" strokeWidth={1.2} className="absolute -right-10 -top-10 -z-10 h-72 w-72 opacity-15 sm:h-96 sm:w-96" />
-        <div className="wrap py-10 sm:py-14">
+      <section className={`relative isolate overflow-hidden ${s.photo ? 'bg-ink text-white' : shopLooks[s.slug]}`}>
+        {s.photo ? (
+          <>
+            <img src={s.photo} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/60 to-black/20" />
+          </>
+        ) : (
+          <>
+            <div className="dots absolute inset-0 -z-10 opacity-40" />
+            <Icon aria-hidden="true" strokeWidth={1.2} className="absolute -right-10 -top-10 -z-10 h-72 w-72 opacity-15 sm:h-96 sm:w-96" />
+          </>
+        )}
+        <div className={`wrap py-10 sm:py-14 ${s.photo ? 'sm:py-24' : ''}`}>
           <nav aria-label="Breadcrumb" className="animate-rise text-[14px] opacity-75">
             <Link href="/shops/" className="hover:underline">
               Our shops

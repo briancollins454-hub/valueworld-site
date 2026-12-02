@@ -61,7 +61,19 @@ export const stores: Store[] = [
     ],
     mapEmbed: 'https://maps.google.com/maps?q=155%20Church%20Street%2C%20Ballymena%20BT43%206DG&z=17&output=embed',
     directions: 'https://www.google.com/maps/dir/?api=1&destination=155%20Church%20Street%2C%20Ballymena%20BT43%206DG',
-    photos: { hero: '/photos/ballymena/front.jpg', band: null, gallery: [] },
+    photos: {
+      hero: '/photos/ballymena/front-night.jpg',
+      band: null,
+      gallery: [
+        { src: '/photos/ballymena/entrance.jpg', alt: 'Pound deals and sweets at the entrance of Value World Ballymena' },
+        { src: '/photos/ballymena/grocery.jpg', alt: 'The Grocery Shop with chilled and frozen food' },
+        { src: '/photos/ballymena/toys.jpg', alt: 'The Toy Shop wall of toys and games' },
+        { src: '/photos/ballymena/party.jpg', alt: 'The Party Shop with cards and age banners' },
+        { src: '/photos/ballymena/hot-food.jpg', alt: 'Hot Food To Go: snack pot £3.99, lunch pot £4.99, sharing pot £6.99' },
+        { src: '/photos/ballymena/coffee.jpg', alt: 'The coffee station by the front door' },
+        { src: '/photos/ballymena/stationery.jpg', alt: 'The stationery aisle' },
+      ],
+    },
     company: valueworldNI,
   },
 ];
@@ -80,9 +92,17 @@ export const site = {
   },
   // Brand photos for the home page (best shots from any store). Each section appears once it has photos.
   photos: {
-    hero: null as string | null,
-    band: '/photos/ballymena/front.jpg' as string | null,
-    gallery: [] as { src: string; alt: string }[],
+    hero: '/photos/ballymena/front-night.jpg' as string | null,
+    band: '/photos/ballymena/entrance.jpg' as string | null,
+    gallery: [
+      { src: '/photos/ballymena/sweets.jpg', alt: 'Sweets, crisps and drinks at Value World Ballymena' },
+      { src: '/photos/ballymena/coffee.jpg', alt: 'The coffee station by the front door' },
+      { src: '/photos/ballymena/drinks.jpg', alt: 'Cold drinks and snacks' },
+      { src: '/photos/ballymena/aisle.jpg', alt: 'Treats and toys down the aisle' },
+      { src: '/photos/ballymena/toys-2.jpg', alt: 'Toys and soft toys' },
+      { src: '/photos/ballymena/cards.jpg', alt: 'Cards and gift bags' },
+      { src: '/photos/ballymena/household-2.jpg', alt: 'Household essentials and heaters' },
+    ] as { src: string; alt: string }[],
   },
   comingSoonNote: 'More stores coming soon.',
 };
@@ -109,11 +129,13 @@ export type Shop = {
   blurb: string; // intro on the shop's page
   items: string[]; // what you'll find
   seoTitle: string; // Google title (town is added)
+  photo?: string; // under /public/photos/
 };
 
 export const shops: Shop[] = [
   {
     slug: 'grocery',
+    photo: '/photos/ballymena/grocery.jpg',
     name: 'Grocery',
     tagline: 'The weekly shop for less.',
     blurb: 'Big-brand food cupboard favourites at prices that make the weekly shop go further.',
@@ -121,8 +143,9 @@ export const shops: Shop[] = [
     seoTitle: 'Grocery Shop',
   },
   {
-    slug: 'non-grocery',
-    name: 'Non Grocery',
+    slug: 'household',
+    photo: '/photos/ballymena/household.jpg',
+    name: 'Household Shop',
     tagline: 'Household, cleaning and toiletries.',
     blurb: 'Everything for the home: cleaning, laundry, kitchenware and toiletries, with the brands you already use.',
     items: ['Cleaning and laundry', 'Kitchenware and cookware', 'Toiletries', 'Health and beauty', 'Storage and home', 'Paper and kitchen roll'],
@@ -130,6 +153,7 @@ export const shops: Shop[] = [
   },
   {
     slug: 'toys',
+    photo: '/photos/ballymena/toys.jpg',
     name: 'Toys',
     tagline: 'A whole shop of toys and games.',
     blurb: 'A full toy shop under our roof, from pocket-money treats to birthday and Christmas presents.',
@@ -138,6 +162,7 @@ export const shops: Shop[] = [
   },
   {
     slug: 'poundshop',
+    photo: '/photos/ballymena/poundshop.jpg',
     name: 'Poundshop',
     tagline: 'Pound shop bargains, every day.',
     blurb: 'Our pound shop is packed with everyday bits and bobs at pound shop prices.',
@@ -146,6 +171,7 @@ export const shops: Shop[] = [
   },
   {
     slug: 'stationery',
+    photo: '/photos/ballymena/stationery.jpg',
     name: 'Stationery',
     tagline: 'School, office and craft.',
     blurb: 'Everything for school, the office and the craft table, all in one place.',
@@ -154,6 +180,7 @@ export const shops: Shop[] = [
   },
   {
     slug: 'convenience',
+    photo: '/photos/ballymena/hot-food.jpg',
     name: 'Convenience',
     tagline: 'Hot food, coffee and treats to go.',
     blurb: 'Grab and go: hot food freshly cooked every day, fresh coffee, ice cream, sweets and cold drinks.',
@@ -161,12 +188,13 @@ export const shops: Shop[] = [
     seoTitle: 'Convenience Store and Hot Food',
   },
   {
-    slug: 'card-and-gift',
-    name: 'Card and Gift Shop',
+    slug: 'party',
+    photo: '/photos/ballymena/party.jpg',
+    name: 'Party Shop',
     tagline: 'Cards, wrap and gifts for every occasion.',
     blurb: 'Cards for every occasion, plus gift wrap, bags, balloons and party bits to go with them.',
     items: ['Cards for every occasion', 'Gift wrap and bags', 'Balloons and party', 'Gifts', 'Christmas cards and wrap'],
-    seoTitle: 'Card and Gift Shop',
+    seoTitle: 'Party Shop, Cards and Gifts',
   },
 ];
 

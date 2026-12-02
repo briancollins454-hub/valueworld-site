@@ -96,7 +96,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl animate-rise text-[16px] leading-snug text-white/90 [animation-delay:.16s] sm:text-lg">
-            Seven shops under one roof: grocery, household, toys, a pound shop, stationery, convenience and a card and gift shop.
+            Seven shops under one roof: grocery, household, toys, a pound shop, stationery, convenience and a party shop for cards and gifts.
             {nextOpening && (
               <OpenSwitch
                 at={nextOpening.openingAt}

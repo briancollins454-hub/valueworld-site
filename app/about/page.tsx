@@ -24,7 +24,7 @@ export default function AboutPage() {
             Value World is a discount store packed with the brands you know at prices that make the weekly shop go further. Every store looks and feels the same, so you always know what you&apos;ll find.
           </p>
           <p>
-            Every store is seven shops under one roof: Grocery, Non Grocery, Toys, a Poundshop, Stationery, Convenience with fresh coffee and hot food to go, and a Card and Gift Shop.
+            Every store is seven shops under one roof: Grocery, Household, Toys, a Poundshop, Stationery, Convenience with fresh coffee and hot food to go, and a Party Shop for cards, gifts and balloons.
           </p>
           <p>Each store is run by a local team serving local people. {site.comingSoonNote}</p>
           <div className="pt-2">

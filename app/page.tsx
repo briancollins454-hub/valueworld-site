@@ -15,7 +15,7 @@ export const metadata = pageMeta({
   title: 'Value World | Discount Shop in Ballymena',
   absoluteTitle: true,
   description:
-    'Value World is a discount shop on Church Street, Ballymena. Seven shops under one roof: grocery, household, toys, a pound shop, stationery, convenience with hot food and coffee, and a card and gift shop.',
+    'Value World is a discount shop on Church Street, Ballymena. Seven shops under one roof: grocery, household, toys, a pound shop, stationery, convenience with hot food and coffee, and a party shop for cards and gifts.',
 });
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
             </h2>
           </div>
           <p data-reveal style={{ ['--d' as string]: '120ms' }} className="text-lg text-ink-soft lg:pb-2">
-            Grocery, household, toys, a pound shop, stationery, convenience and a card and gift shop. Do the weekly shop, pick up a present and grab a coffee in one trip.
+            Grocery, household, toys, a pound shop, stationery, convenience and a party shop for cards and gifts. Do the weekly shop, pick up a present and grab a coffee in one trip.
           </p>
         </div>
         <Shops />
